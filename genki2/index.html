@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>GENKI #2 ワークシート</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faeeda;
+        --card: #fffdf7;
+        --ink: #4a3728;
+        --muted: #7a6a55;
+        --accent: #d97b29;
+        --accent-soft: #f39c2c;
+        --head-band: #f3e3c2;
+        --line: #d9c49a;
+        --border: #e7d3a8;
+        --chip: #fff6e6;
+        --chip-border: #e0c491;
+        --good: #2e7d4f;
+        --good-bg: #e2f1e3;
+        --bad: #b3402a;
+        --bad-bg: #f9e4dc;
+        --field: #fffaf0;
+        --shadow: 0 2px 10px rgba(122, 84, 32, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #241a12;
+          --card: #33241a;
+          --ink: #f5e7d3;
+          --muted: #c9b198;
+          --accent: #f0a04b;
+          --accent-soft: #f5b04e;
+          --head-band: #453322;
+          --line: #6b543c;
+          --border: #5a4430;
+          --chip: #3d2b1e;
+          --chip-border: #6e5136;
+          --good: #8fd0a4;
+          --good-bg: #24402e;
+          --bad: #f2a08c;
+          --bad-bg: #4d2a20;
+          --field: #2b1e15;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Klee One", "Hiragino Maru Gothic ProN", sans-serif;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      .kicker {
+        text-align: center;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin: 6px 0 0;
+        letter-spacing: 0.04em;
+      }
+      h1 {
+        text-align: center;
+        font-size: 1.7rem;
+        margin: 2px 0 0;
+        font-weight: 600;
+      }
+      .sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 0 4px;
+        font-size: 1rem;
+      }
+      .intro {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 8px 0 0;
+      }
+      .rule {
+        border: none;
+        border-top: 3px solid var(--accent-soft);
+        margin: 14px 0 6px;
+      }
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 2px 4px;
+      }
+      .progress-label { font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+      .progress-track {
+        flex: 1;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--head-band);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent-soft);
+        border-radius: 999px;
+        transition: width 0.4s ease;
+      }
+      .progress-num { font-weight: 600; white-space: nowrap; }
+      section.card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 20px 18px 22px;
+        margin-top: 20px;
+      }
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .sec-num {
+        flex: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .sec-num { color: #2b1c10; } }
+      .sec-title { font-size: 1.3rem; font-weight: 600; margin: 0; }
+      .part { margin-top: 18px; }
+      .part:first-of-type { margin-top: 10px; }
+      .part-label { font-weight: 600; font-size: 1.02rem; margin: 0 0 2px; }
+      .instr { color: var(--muted); font-size: 0.93rem; margin: 0 0 10px; }
+      .q { margin: 16px 0 0; }
+      .q-text { font-size: 1.08rem; margin: 0 0 8px; }
+      .q-num { font-weight: 600; margin-right: 0.4em; }
+      .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+      button { font-family: inherit; cursor: pointer; }
+      .opt {
+        min-height: 44px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--chip-border);
+        background: var(--chip);
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+      .opt .letter { font-weight: 600; margin-right: 0.45em; color: var(--accent); }
+      .opt.correct {
+        border-color: var(--good);
+        background: var(--good-bg);
+      }
+      .opt.correct .letter { color: var(--good); }
+      .opt.wrong {
+        border-color: var(--bad);
+        background: var(--bad-bg);
+      }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .feedback {
+        display: none;
+        margin-top: 10px;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.97rem;
+      }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--good-bg); }
+      .feedback.bad { background: var(--bad-bg); }
+      .feedback .verdict { font-weight: 600; }
+      .feedback.good .verdict { color: var(--good); }
+      .feedback.bad .verdict { color: var(--bad); }
+      .feedback .quote { display: block; margin-top: 2px; }
+      .match-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .match-row:last-of-type { border-bottom: none; }
+      .match-word { font-size: 1.12rem; min-width: 7.5em; }
+      .blank-sentence { font-size: 1.12rem; margin: 0 0 8px; }
+      .blank {
+        display: inline-block;
+        min-width: 4.5em;
+        text-align: center;
+        border-bottom: 2px solid var(--accent);
+        font-weight: 600;
+        padding: 0 4px;
+      }
+      .typed-row { margin: 14px 0 0; }
+      .typed-sentence { font-size: 1.08rem; margin: 0 0 6px; }
+      input[type="text"] {
+        font-family: inherit;
+        font-size: 1.08rem;
+        color: var(--ink);
+        background: var(--field);
+        border: 2px solid var(--chip-border);
+        border-radius: 10px;
+        padding: 8px 12px;
+        min-height: 44px;
+        width: 11em;
+        max-width: 100%;
+      }
+      input[type="text"]:focus { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+      input[type="text"].ok { border-color: var(--good); background: var(--good-bg); }
+      input[type="text"].ng { border-color: var(--bad); background: var(--bad-bg); }
+      .btn {
+        min-height: 46px;
+        padding: 10px 22px;
+        border-radius: 12px;
+        border: 2px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        font-size: 1.02rem;
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) { .btn { color: #2b1c10; } }
+      .btn.ghost { background: transparent; color: var(--accent); }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+      .result-list { display: none; margin-top: 14px; }
+      .result-list.show { display: block; }
+      .result-item {
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-top: 8px;
+        font-size: 0.97rem;
+      }
+      .result-item.good { background: var(--good-bg); }
+      .result-item.bad { background: var(--bad-bg); }
+      .result-item .verdict { font-weight: 600; }
+      .result-item.good .verdict { color: var(--good); }
+      .result-item.bad .verdict { color: var(--bad); }
+      .example-box {
+        display: none;
+        margin-top: 14px;
+        background: var(--head-band);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 1rem;
+      }
+      .example-box.show { display: block; }
+      .example-box .ex-label { font-weight: 600; color: var(--accent); }
+      .example-box p { margin: 6px 0 0; }
+      .example-box .en { color: var(--muted); font-size: 0.92rem; }
+      textarea {
+        width: 100%;
+        font-family: inherit;
+        font-size: 1.15rem;
+        color: var(--ink);
+        background-color: var(--field);
+        border: 2px solid var(--chip-border);
+        border-radius: 14px;
+        padding: 7px 14px 0;
+        line-height: 40px;
+        min-height: 168px;
+        resize: vertical;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 39px,
+          var(--line) 39px,
+          var(--line) 40px
+        );
+        background-attachment: local;
+      }
+      textarea:focus { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+      .write-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-top: 12px;
+      }
+      .char-count { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
+      .share-note {
+        margin-top: 14px;
+        background: var(--head-band);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 0.98rem;
+      }
+      .share-note strong { color: var(--accent); }
+      .copy-msg { font-size: 0.92rem; color: var(--good); font-weight: 600; min-height: 1.4em; }
+      .score-big {
+        font-size: 2rem;
+        font-weight: 600;
+        text-align: center;
+        margin: 6px 0 2px;
+      }
+      .score-msg { text-align: center; color: var(--muted); margin: 0; }
+      .score-area { display: none; }
+      .score-area.show { display: block; }
+      .note-plain { margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
+      .finish-area { text-align: center; margin-top: 22px; }
+      .results-card { display: none; text-align: center; }
+      .results-card.show { display: block; }
+      .results-card h2 { font-size: 1.5rem; font-weight: 600; margin: 8px 0 0; }
+      .points-word { font-size: 1.1rem; }
+      .score-note { color: var(--muted); margin: 8px 0 0; }
+      .btn-row.center { justify-content: center; }
+      .inline-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .word-list-title { display: block; margin-top: 8px; font-weight: 600; }
+      .word-list { margin: 4px 0 0; padding-left: 1.3em; }
+      .word-list li { margin-top: 2px; }
+      .word-list .en { color: var(--muted); font-size: 0.92rem; margin-left: 0.6em; }
+      .foot {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">たんぽぽラジオ for GENKI</p>
+      <h1>#2「わたしのまち」</h1>
+      <p class="sub">Listening Worksheet</p>
+      <p class="intro">Listen to the episode, then answer the questions.</p>
+      <hr class="rule" />
+      <div class="progress-wrap" aria-live="polite">
+        <span class="progress-label">Your points</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-num"><span id="pointsNow">0</span> / 10</span>
+      </div>
+
+      <!-- 1 Listening -->
+      <section class="card" aria-labelledby="s1title">
+        <div class="sec-head">
+          <span class="sec-num">1</span>
+          <h2 class="sec-title" id="s1title">Listen and answer</h2>
+        </div>
+        <p class="instr">Choose the best answer.</p>
+        <div id="sec1"></div>
+      </section>
+
+      <!-- 2 New words -->
+      <section class="card" aria-labelledby="s2title">
+        <div class="sec-head">
+          <span class="sec-num">2</span>
+          <h2 class="sec-title" id="s2title">New words</h2>
+        </div>
+        <div class="part">
+          <p class="part-label">A. Match the words with the meanings.</p>
+          <div id="sec2a"></div>
+        </div>
+        <div class="part">
+          <p class="part-label">B. Fill in the blank with the best word.</p>
+          <div id="sec2b"></div>
+        </div>
+      </section>
+
+      <!-- 3 Grammar -->
+      <section class="card" aria-labelledby="s3title">
+        <div class="sec-head">
+          <span class="sec-num">3</span>
+          <h2 class="sec-title" id="s3title">Grammar practice</h2>
+        </div>
+
+        <div class="part">
+          <p class="part-label">A. Fill in the blanks with the location word about Wakana's town.</p>
+          <p class="instr">Type the missing word in Japanese, then press Check.</p>
+          <div class="typed-row">
+            <p class="typed-sentence">1　ファミリーマートは　えきの ＿＿＿ に　あります。</p>
+            <input type="text" id="gA1" autocomplete="off" placeholder="＿＿＿" aria-label="Question 1: location word for FamilyMart" />
+            <div class="btn-row">
+              <button class="btn" id="checkA1" type="button">Check</button>
+            </div>
+            <div class="result-list" id="resultA1"></div>
+          </div>
+          <div class="typed-row">
+            <p class="typed-sentence">2　セブンイレブンは　うちの ＿＿＿ に　あります。</p>
+            <input type="text" id="gA2" autocomplete="off" placeholder="＿＿＿" aria-label="Question 2: location word for 7-Eleven" />
+            <div class="btn-row">
+              <button class="btn" id="checkA2" type="button">Check</button>
+            </div>
+            <div class="result-list" id="resultA2"></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <p class="part-label">B. Fill in the blanks about your town.</p>
+          <p class="instr">Write your own words, then press “Check.” This is a free answer — there is no right or wrong.</p>
+          <div class="typed-row">
+            <p class="typed-sentence">1　うちの ちかくに ＿＿＿ が あります。</p>
+            <div class="inline-row">
+              <input type="text" id="gB1" autocomplete="off" placeholder="Type a place, e.g. びょういん" aria-label="Something near your house" />
+              <button class="btn" id="checkB1" type="button">Check</button>
+            </div>
+            <div class="result-list" id="resultB1"></div>
+          </div>
+          <div class="typed-row">
+            <p class="typed-sentence">2　わたしは ＿＿＿ に よく いきます。</p>
+            <div class="inline-row">
+              <input type="text" id="gB2" autocomplete="off" placeholder="Type a place, e.g. レストラン" aria-label="A place you often go to" />
+              <button class="btn" id="checkB2" type="button">Check</button>
+            </div>
+            <div class="result-list" id="resultB2"></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <p class="part-label">C. Choose the best answer.</p>
+          <div id="sec3c"></div>
+        </div>
+      </section>
+
+      <!-- 4 Writing -->
+      <section class="card" aria-labelledby="s4title">
+        <div class="sec-head">
+          <span class="sec-num">4</span>
+          <h2 class="sec-title" id="s4title">Writing</h2>
+        </div>
+        <p class="instr">Write 2 or 3 sentences about your town.</p>
+        <p class="q-text">あなたの まちを おしえて ください。</p>
+        <textarea id="writing" rows="4" placeholder="ここに かいてください。&#10;れい：うちの ちかくに、バスていが あります。" aria-label="Write about your town"></textarea>
+        <div class="write-foot">
+          <button class="btn ghost" id="showExample4" type="button">Show example</button>
+          <span class="char-count"><span id="charCount">0</span> characters</span>
+        </div>
+        <p class="note-plain">When you finish, press “See my results” below. You can copy your free writing there (3-B and this writing) and share it in the comments!</p>
+        <div class="example-box" id="example4">
+          <span class="ex-label">Example</span>
+          <p>うちの ちかくに、はなやさんが あります。はなやさんの となりに、スーパーが あります。わたしは はなやさんで はなを よく かいます。</p>
+          <p class="en">Near my house, there is a flower shop. Next to the flower shop, there is a supermarket. I often buy flowers at the flower shop.</p>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <div class="finish-area">
+        <button class="btn" id="showScore" type="button">See my results</button>
+      </div>
+
+      <section class="card results-card" id="scoreArea" aria-labelledby="resultTitle">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin:0 auto;"><circle cx="12" cy="12" r="3.2" fill="#F39C2C"/><g stroke="#F39C2C" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></g></svg>
+        <h2 id="resultTitle">Well done!</h2>
+        <p class="score-big"><span id="scoreNum">0</span> / 10 <span class="points-word">points</span></p>
+        <p class="score-msg" id="scoreMsg"></p>
+        <p class="score-note">3-B and 4 are free writing, so they are not scored. Great job finishing the worksheet!</p>
+        <p class="score-note">Copy your writing and share it in the comments!</p>
+        <div class="btn-row center">
+          <button class="btn ghost" id="resetAll" type="button">Try again</button>
+          <button class="btn" id="copyAll" type="button">Copy my writing &amp; score</button>
+        </div>
+        <p class="copy-msg" id="copyMsgScore" aria-live="polite"></p>
+      </section>
+
+      <p class="foot">たんぽぽラジオ for GENKI #2「わたしのまち」リスニングワークシート</p>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var TOTAL = 10;
+        var earned = {}; // question id -> true
+        var pointsNow = document.getElementById("pointsNow");
+        var progressFill = document.getElementById("progressFill");
+
+        function refreshProgress() {
+          var n = Object.keys(earned).length;
+          pointsNow.textContent = n;
+          progressFill.style.width = (n / TOTAL * 100) + "%";
+        }
+        function award(id) {
+          if (!earned[id]) { earned[id] = true; refreshProgress(); }
+        }
+
+        /* ---------- Choice questions (sections 1, 2B, 3C) ---------- */
+        function buildChoice(containerId, q) {
+          var wrap = document.createElement("div");
+          wrap.className = "q";
+          var p = document.createElement("p");
+          p.className = "q-text";
+          if (q.num) {
+            var num = document.createElement("span");
+            num.className = "q-num";
+            num.textContent = q.num;
+            p.appendChild(num);
+          }
+          p.appendChild(document.createTextNode(q.text));
+          wrap.appendChild(p);
+
+          var opts = document.createElement("div");
+          opts.className = "opts";
+          var fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.setAttribute("aria-live", "polite");
+          var locked = false;
+
+          q.options.forEach(function (opt, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            var letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = "abc"[i];
+            b.appendChild(letter);
+            b.appendChild(document.createTextNode(opt));
+            b.addEventListener("click", function () {
+              if (locked) return;
+              if (i === q.answer) {
+                locked = true;
+                b.classList.add("correct");
+                b.classList.remove("wrong");
+                Array.prototype.forEach.call(opts.children, function (c) { c.disabled = true; });
+                fb.className = "feedback show good";
+                fb.innerHTML = "";
+                var v = document.createElement("span");
+                v.className = "verdict";
+                v.textContent = "Correct! ";
+                fb.appendChild(v);
+                fb.appendChild(document.createTextNode(q.explain));
+                if (q.quote) {
+                  var qt = document.createElement("span");
+                  qt.className = "quote";
+                  qt.textContent = "From the episode: 「" + q.quote + "」";
+                  fb.appendChild(qt);
+                }
+                award(q.id);
+              } else {
+                b.classList.add("wrong");
+                b.disabled = true;
+                fb.className = "feedback show bad";
+                fb.innerHTML = "";
+                var v2 = document.createElement("span");
+                v2.className = "verdict";
+                v2.textContent = "Not quite. ";
+                fb.appendChild(v2);
+                fb.appendChild(document.createTextNode(q.retryHint || "Listen again and try another answer!"));
+              }
+            });
+            opts.appendChild(b);
+          });
+
+          wrap.appendChild(opts);
+          wrap.appendChild(fb);
+          document.getElementById(containerId).appendChild(wrap);
+        }
+
+        /* Section 1 — listening */
+        buildChoice("sec1", {
+          id: "q1", num: "Q1",
+          text: "わかなさんの うちの ちかくに、なにが ありますか。",
+          options: ["コンビニ", "おてら", "がっこう"],
+          answer: 0,
+          explain: "There is a convenience store near her house.",
+          quote: "うちのちかくに、コンビニが、あります。"
+        });
+        buildChoice("sec1", {
+          id: "q2", num: "Q2",
+          text: "ファミリーマートは どこに ありますか。",
+          options: ["えきの うしろ", "えきの まえ", "えきの なか"],
+          answer: 1,
+          explain: "FamilyMart is in front of the station.",
+          quote: "えきのまえに、ファミリーマートがあります。"
+        });
+        buildChoice("sec1", {
+          id: "q3", num: "Q3",
+          text: "わかなさんは どこに よく いきますか。",
+          options: ["カフェ", "ケーキやさん", "すしや"],
+          answer: 0,
+          explain: "She often goes to the cafe at the next station.",
+          quote: "となりのえきの、カフェに、よくいきます。"
+        });
+
+        /* Section 2B — fill in the blank (choice) */
+        (function () {
+          var wrap = document.createElement("div");
+          wrap.className = "q";
+          var p = document.createElement("p");
+          p.className = "blank-sentence";
+          p.appendChild(document.createTextNode("ファミリーマートの "));
+          var blank = document.createElement("span");
+          blank.className = "blank";
+          blank.textContent = "＿＿＿";
+          p.appendChild(blank);
+          p.appendChild(document.createTextNode(" に、100えんローソンが あります。"));
+          wrap.appendChild(p);
+          var holder = document.createElement("div");
+          holder.id = "sec2bInner";
+          wrap.appendChild(holder);
+          document.getElementById("sec2b").appendChild(wrap);
+
+          var opts = document.createElement("div");
+          opts.className = "opts";
+          holder.appendChild(opts);
+          var fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.setAttribute("aria-live", "polite");
+          holder.appendChild(fb);
+          var words = ["ちかく", "まえ", "となり"];
+          var locked = false;
+          words.forEach(function (w, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            b.textContent = w;
+            b.addEventListener("click", function () {
+              if (locked) return;
+              if (w === "となり") {
+                locked = true;
+                b.classList.add("correct");
+                Array.prototype.forEach.call(opts.children, function (c) { c.disabled = true; });
+                blank.textContent = "となり";
+                fb.className = "feedback show good";
+                fb.innerHTML = "";
+                var v = document.createElement("span");
+                v.className = "verdict";
+                v.textContent = "Correct! ";
+                fb.appendChild(v);
+                fb.appendChild(document.createTextNode("となり means “next to.” The 100-yen Lawson is next to FamilyMart."));
+                var qt = document.createElement("span");
+                qt.className = "quote";
+                qt.textContent = "From the episode: 「ファミリーマートのとなりに、100円ローソンがあります。」";
+                fb.appendChild(qt);
+                award("q2b");
+              } else {
+                b.classList.add("wrong");
+                b.disabled = true;
+                fb.className = "feedback show bad";
+                fb.innerHTML = "";
+                var v2 = document.createElement("span");
+                v2.className = "verdict";
+                v2.textContent = "Not quite. ";
+                fb.appendChild(v2);
+                fb.appendChild(document.createTextNode("Think about where the Lawson is, next to FamilyMart."));
+              }
+            });
+            opts.appendChild(b);
+          });
+        })();
+
+        /* Section 2A — matching */
+        (function () {
+          var items = [
+            { word: "まち", meanings: ["near", "town", "next to"], answer: 1, explain: "まち means “town.” It is the title word of this episode: わたしのまち (my town)." },
+            { word: "うえ", meanings: ["inside", "on; above", "under"], answer: 1, explain: "うえ means “on; above.” つくえのうえ = on the desk." },
+            { word: "ひだり", meanings: ["behind", "right", "left"], answer: 2, explain: "ひだり means “left.” The word for “right” is みぎ." }
+          ];
+          var host = document.getElementById("sec2a");
+          items.forEach(function (item, idx) {
+            var row = document.createElement("div");
+            row.className = "match-row";
+            var w = document.createElement("span");
+            w.className = "match-word";
+            w.textContent = (idx + 1) + "　" + item.word;
+            row.appendChild(w);
+            var opts = document.createElement("div");
+            opts.className = "opts";
+            var fb = document.createElement("div");
+            fb.className = "feedback";
+            fb.setAttribute("aria-live", "polite");
+            var locked = false;
+            item.meanings.forEach(function (m, i) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "opt";
+              var letter = document.createElement("span");
+              letter.className = "letter";
+              letter.textContent = "abc"[i];
+              b.appendChild(letter);
+              b.appendChild(document.createTextNode(m));
+              b.addEventListener("click", function () {
+                if (locked) return;
+                if (i === item.answer) {
+                  locked = true;
+                  b.classList.add("correct");
+                  Array.prototype.forEach.call(opts.children, function (c) { c.disabled = true; });
+                  fb.className = "feedback show good";
+                  fb.innerHTML = "";
+                  var v = document.createElement("span");
+                  v.className = "verdict";
+                  v.textContent = "Correct! ";
+                  fb.appendChild(v);
+                  fb.appendChild(document.createTextNode(item.explain));
+                  award("m" + (idx + 1));
+                } else {
+                  b.classList.add("wrong");
+                  b.disabled = true;
+                  fb.className = "feedback show bad";
+                  fb.innerHTML = "";
+                  var v2 = document.createElement("span");
+                  v2.className = "verdict";
+                  v2.textContent = "Not quite. ";
+                  fb.appendChild(v2);
+                  fb.appendChild(document.createTextNode("Try another meaning!"));
+                }
+              });
+              opts.appendChild(b);
+            });
+            row.appendChild(opts);
+            host.appendChild(row);
+            host.appendChild(fb);
+          });
+        })();
+
+        /* Section 3C — choice */
+        buildChoice("sec3c", {
+          id: "q3c", num: "",
+          text: "えきの まえに、ねこが ＿＿＿。",
+          options: ["あります", "います", "いきます"],
+          answer: 1,
+          explain: "Use います for people and animals. あります is for things, and いきます means “go.”"
+        });
+
+        /* ---------- Typed answers: Enter must never submit ---------- */
+        Array.prototype.forEach.call(document.querySelectorAll('input[type="text"]'), function (inp) {
+          inp.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); }
+          });
+        });
+
+        function normalize(s) {
+          return (s || "").replace(/[\s　]/g, "").trim();
+        }
+
+        /* Section 3A — typed location words, each checked by its own button */
+        (function () {
+          var checks = [
+            { input: "gA1", button: "checkA1", list: "resultA1", awardId: "gA1", answers: ["まえ", "前"], label: "1　ファミリーマートは えきの まえに あります。", explain: "まえ means “in front of.” FamilyMart is in front of the station." },
+            { input: "gA2", button: "checkA2", list: "resultA2", awardId: "gA2", answers: ["ちかく", "近く"], label: "2　セブンイレブンは うちの ちかくに あります。", explain: "ちかく means “near.” 7-Eleven is near her house." }
+          ];
+          checks.forEach(function (c) {
+            document.getElementById(c.button).addEventListener("click", function () {
+              var inp = document.getElementById(c.input);
+              var val = normalize(inp.value);
+              var ok = c.answers.indexOf(val) !== -1;
+              inp.classList.remove("ok", "ng");
+              inp.classList.add(ok ? "ok" : "ng");
+              var list = document.getElementById(c.list);
+              list.innerHTML = "";
+              var item = document.createElement("div");
+              item.className = "result-item " + (ok ? "good" : "bad");
+              var v = document.createElement("span");
+              v.className = "verdict";
+              v.textContent = ok ? "Correct! " : "Not quite. ";
+              item.appendChild(v);
+              item.appendChild(document.createTextNode(c.label + " " + (ok ? c.explain : "The answer is 「" + c.answers[0] + "」. " + c.explain)));
+              list.appendChild(item);
+              list.classList.add("show");
+              if (ok) award(c.awardId);
+            });
+          });
+        })();
+
+        /* Section 3B — free answers, each with its own Check button */
+        (function () {
+          function esc(s) {
+            return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          }
+          var items = [
+            { input: "gB1", button: "checkB1", list: "resultB1",
+              make: function (v) { return "うちの ちかくに、" + v + "が あります。"; },
+              words: [["スーパー", "supermarket"], ["おてら", "temple"], ["パンやさん", "bakery"], ["ぎんこう", "bank"]] },
+            { input: "gB2", button: "checkB2", list: "resultB2",
+              make: function (v) { return "わたしは " + v + "に よく いきます。"; },
+              words: [["ほんやさん", "bookstore"], ["ホテル", "hotel"], ["デパート", "department store"], ["こうえん", "park"]] }
+          ];
+          items.forEach(function (it) {
+            document.getElementById(it.button).addEventListener("click", function () {
+              var val = document.getElementById(it.input).value.trim();
+              var list = document.getElementById(it.list);
+              var wordsHtml = '<span class="word-list-title">Words you can use:</span><ul class="word-list">' +
+                it.words.map(function (w) { return "<li>" + esc(w[0]) + '<span class="en">' + esc(w[1]) + "</span></li>"; }).join("") + "</ul>";
+              var item = document.createElement("div");
+              if (!val) {
+                item.className = "result-item bad";
+                item.innerHTML = '<span class="verdict">Type your answer first.</span>' + wordsHtml;
+              } else {
+                item.className = "result-item good";
+                item.innerHTML = '<span class="verdict">Thank you!</span><br />Your sentence: <strong>' + esc(it.make(val)) + "</strong><br />Free answer: answers vary." + wordsHtml;
+              }
+              list.innerHTML = "";
+              list.appendChild(item);
+              list.classList.add("show");
+            });
+          });
+        })();
+
+        /* ---------- Section 4 writing ---------- */
+        var writing = document.getElementById("writing");
+        var charCount = document.getElementById("charCount");
+        writing.addEventListener("input", function () {
+          charCount.textContent = writing.value.replace(/\s/g, "").length;
+        });
+        var showExample4Btn = document.getElementById("showExample4");
+        showExample4Btn.addEventListener("click", function () {
+          var show = document.getElementById("example4").classList.toggle("show");
+          showExample4Btn.textContent = show ? "Hide example" : "Show example";
+        });
+
+        function copyText(text, msgEl) {
+          function done(ok) {
+            msgEl.textContent = ok ? "Copied! Now paste it in the comments." : "Copy did not work here — please select your writing and copy it by hand.";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = document.execCommand("copy");
+              document.body.removeChild(ta);
+              done(ok);
+            } catch (e) { done(false); }
+          }
+        }
+
+        /* ---------- Score ---------- */
+        document.getElementById("showScore").addEventListener("click", function () {
+          var n = Object.keys(earned).length;
+          document.getElementById("scoreNum").textContent = n;
+          var msg;
+          if (n === 10) msg = "Perfect! You got everything right.";
+          else if (n >= 7) msg = "Great job! You are almost there.";
+          else if (n >= 4) msg = "Good effort. Listen to the episode again and check the ones you missed.";
+          else msg = "Listen to the episode once more, then try again.";
+          document.getElementById("scoreMsg").textContent = msg;
+          var area = document.getElementById("scoreArea");
+          area.classList.add("show");
+          area.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("copyAll").addEventListener("click", function () {
+          var msg = document.getElementById("copyMsgScore");
+          var n = Object.keys(earned).length;
+          var b1 = document.getElementById("gB1").value.trim();
+          var b2 = document.getElementById("gB2").value.trim();
+          var lines = [
+            "たんぽぽラジオ for GENKI #2「わたしのまち」ワークシート",
+            "Score: " + n + " / 10 points",
+            "",
+            "３-B わたしの まち (My town):",
+            "1. " + (b1 ? "うちの ちかくに、" + b1 + "が あります。" : "(not written yet)"),
+            "2. " + (b2 ? "わたしは " + b2 + "に よく いきます。" : "(not written yet)"),
+            "",
+            "かきましょう (Writing):",
+            writing.value.trim() || "(not written yet)"
+          ];
+          copyText(lines.join("\n"), msg);
+        });
+
+        document.getElementById("resetAll").addEventListener("click", function () {
+          window.location.reload();
+        });
+
+        refreshProgress();
+      })();
+    </script>
+  </body>
+</html>
