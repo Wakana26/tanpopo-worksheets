@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>GENKI #3 ワークシート アプリ版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+--bg:#FAEEDA;
+--bg-soft:#FFF7E8;
+--card:#FFFDF6;
+--ink:#4A3728;
+--ink-soft:#7A6A55;
+--line:#E7D3AC;
+--line-strong:#C9B48A;
+--accent:#D97B29;
+--accent-strong:#F39C2C;
+--accent-soft:#FBEFD2;
+--band:#F3E3C2;
+--good:#2E7D4F;
+--good-bg:#E3F2E6;
+--bad:#B3402E;
+--bad-bg:#F9E4DE;
+--chip-bg:#FFF7E8;
+--shadow:0 2px 10px rgba(74,55,40,.08);
+color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#241A12;
+--bg-soft:#2C2015;
+--card:#332619;
+--ink:#F5E9D3;
+--ink-soft:#C9B48A;
+--line:#57432C;
+--line-strong:#7A6242;
+--accent:#F0A04B;
+--accent-strong:#F39C2C;
+--accent-soft:#46331C;
+--band:#46351F;
+--good:#8FD3A6;
+--good-bg:#23402D;
+--bad:#F2A191;
+--bad-bg:#4A2A22;
+--chip-bg:#2C2015;
+--shadow:0 2px 10px rgba(0,0,0,.35);
+color-scheme: dark;
+}
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:"Klee One","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+line-height:1.75;
+-webkit-font-smoothing:antialiased;
+}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.25rem;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px;}
+
+/* ---------- header ---------- */
+header.top{padding:28px 0 6px;text-align:center;}
+.kicker{
+display:inline-flex;align-items:center;gap:8px;
+color:var(--accent);font-weight:600;font-size:.95rem;letter-spacing:.04em;
+}
+.kicker svg{flex:none;}
+h1{
+font-family:"Zen Maru Gothic",sans-serif;font-weight:900;
+font-size:clamp(1.55rem,6vw,2.15rem);line-height:1.35;margin:6px 0 2px;
+}
+.subtitle{color:var(--ink-soft);font-size:.95rem;margin:0;}
+.intro{
+background:var(--card);border:1px solid var(--line);border-radius:14px;
+box-shadow:var(--shadow);padding:14px 18px;margin:18px 0 0;text-align:left;
+}
+.intro p{margin:4px 0;}
+.intro .en{color:var(--ink-soft);font-size:.92rem;}
+
+/* ---------- progress ---------- */
+.progress-sticky{
+position:sticky;top:0;z-index:20;
+background:var(--bg);padding:12px 0 10px;margin-top:14px;
+}
+.progress-meta{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem;color:var(--ink-soft);margin-bottom:6px;}
+.progress-meta strong{color:var(--ink);font-size:1rem;}
+.bar{height:12px;background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent-strong),var(--accent));border-radius:999px;transition:width.45s ease;}
+@media (prefers-reduced-motion: reduce){.bar-fill{transition:none;} html{scroll-behavior:auto;}}
+
+/* ---------- sections ---------- */
+section{
+background:var(--card);border:1px solid var(--line);border-radius:16px;
+box-shadow:var(--shadow);padding:20px 20px 22px;margin-top:20px;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+.sec-num{
+flex:none;width:38px;height:38px;border-radius:50%;
+background:var(--accent);color:#fff;display:grid;place-items:center;
+font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.1rem;
+}
+.sec-head h2{font-size:1.25rem;margin:0;line-height:1.4;}
+.sec-en{color:var(--ink-soft);font-size:.9rem;margin:2px 0 10px 50px;}
+@media (max-width:520px){.sec-en{margin-left:0;} section{padding:18px 14px 20px;}}
+
+.q-block{padding:14px 0 4px;border-top:1px dashed var(--line);}
+.q-block:first-of-type{border-top:none;}
+.q-label{font-weight:600;font-size:1.05rem;margin:0 0 10px;}
+.q-label .tag{
+display:inline-block;background:var(--band);color:var(--ink);
+border-radius:8px;padding:0 8px;margin-right:10px;font-size:.85rem;font-weight:700;
+}
+.blank{
+display:inline-block;min-width:5.5em;border-bottom:2px solid var(--line-strong);
+text-align:center;color:var(--accent);font-weight:600;padding:0 4px;
+}
+
+/* ---------- choice chips ---------- */
+.choices{display:flex;flex-wrap:wrap;gap:10px;}
+.choice{
+border:2px solid var(--line-strong);background:var(--chip-bg);color:var(--ink);
+border-radius:12px;padding:10px 16px;font-size:1.02rem;line-height:1.4;
+min-height:48px;display:inline-flex;align-items:center;gap:8px;
+transition:border-color.15s, background.15s;
+}
+.choice:hover{border-color:var(--accent);}
+.choice.selected{border-color:var(--accent);background:var(--accent-soft);font-weight:600;}
+.choice.correct{border-color:var(--good);background:var(--good-bg);font-weight:600;}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg);}
+.choice:disabled{cursor:default;opacity:1;}
+.choice.mark{font-weight:700;}
+
+.feedback{
+display:none;margin-top:12px;border-radius:12px;padding:10px 14px;font-size:.98rem;
+}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--good-bg);color:var(--ink);border:1px solid var(--good);}
+.feedback.ng{background:var(--bad-bg);color:var(--ink);border:1px solid var(--bad);}
+.feedback .fb-head{font-weight:700;display:flex;align-items:center;gap:8px;}
+.feedback.ok .fb-head{color:var(--good);}
+.feedback.ng .fb-head{color:var(--bad);}
+.feedback p{margin:4px 0 0;}
+.feedback .quote{font-weight:600;}
+
+/* ---------- typed questions & result list ---------- */
+.type-q{padding:10px 0 2px;}
+.section-check-row{margin-top:16px;}
+.result-list{display:none;margin-top:14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px;}
+.result-list.show{display:block;}
+.result-list .rl-title{font-weight:700;margin:0 0 6px;font-size:.95rem;}
+.answer-list{list-style:none;margin:0;padding:0;}
+.answer-list li{padding:8px 0;border-top:1px dashed var(--line);font-size:.98rem;}
+.answer-list li:first-child{border-top:none;}
+.answer-list .st{font-weight:700;}
+.answer-list li.correct .st{color:var(--good);}
+.answer-list li.wrong .st{color:var(--bad);}
+.answer-list li.pending .st{color:var(--ink-soft);}
+.answer-list .exp{display:block;color:var(--ink-soft);font-size:.9rem;margin-top:2px;}
+.options-list{list-style:none;margin:8px 0 0;padding:0;}
+.options-list li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:.95rem;}
+.options-list .ojp{font-weight:600;}
+.options-list .oen{color:var(--ink-soft);font-size:.88rem;text-align:right;}
+
+/* ---------- text input questions ---------- */
+.fill-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;}
+.fill-row .stem{font-size:1.05rem;}
+.fill-row input{
+font-family:inherit;font-size:1.05rem;color:var(--ink);
+background:var(--bg-soft);border:2px solid var(--line-strong);border-radius:10px;
+padding:8px 12px;min-width:0;flex:1 1 180px;max-width:300px;min-height:48px;
+}
+.fill-row input:focus{outline:2px solid var(--accent-strong);outline-offset:1px;}
+.fill-row input.correct{border-color:var(--good);background:var(--good-bg);}
+.fill-row input.wrong{border-color:var(--bad);background:var(--bad-bg);}
+.btn{
+border:2px solid var(--accent);background:var(--accent);color:#fff;
+border-radius:12px;padding:10px 20px;font-size:1rem;font-weight:600;min-height:48px;
+}
+.btn.ghost{background:transparent;color:var(--accent);}
+.btn:active{transform:translateY(1px);}
+.hint-line{color:var(--ink-soft);font-size:.88rem;margin:2px 0 0;}
+
+/* ---------- writing ---------- */
+textarea{
+width:100%;font-family:inherit;font-size:1.05rem;color:var(--ink);line-height:34px;
+background:var(--bg-soft);border:2px solid var(--line-strong);border-radius:12px;
+padding:7px 14px;min-height:150px;resize:vertical;
+background-image:repeating-linear-gradient(transparent,transparent 33px,var(--line) 33px,var(--line) 34px);
+background-position:0 7px;background-attachment:local;
+}
+textarea:focus{outline:2px solid var(--accent-strong);outline-offset:1px;}
+.write-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;}
+.char-count{color:var(--ink-soft);font-size:.88rem;margin-left:auto;}
+.example-box{
+display:none;margin-top:14px;background:var(--bg-soft);border:1px solid var(--line);
+border-radius:12px;padding:12px 16px;
+}
+.example-box.show{display:block;}
+.example-box .ex-title{font-size:.88rem;color:var(--ink-soft);margin:0 0 4px;font-weight:700;}
+.example-box p{margin:2px 0;}
+.example-box .ex-en{color:var(--ink-soft);font-size:.92rem;margin-top:6px;}
+.copied-note{color:var(--good);font-size:.9rem;font-weight:600;display:none;}
+.copied-note.show{display:inline;}
+.share-note{color:var(--ink-soft);font-size:.92rem;margin:12px 0 0;}
+
+/* ---------- results ---------- */
+.results{
+display:none;text-align:center;background:var(--card);border:2px solid var(--accent-strong);
+border-radius:16px;box-shadow:var(--shadow);padding:26px 20px;margin-top:22px;
+}
+.results.show{display:block;}
+.results .score-big{
+font-family:"Zen Maru Gothic",sans-serif;font-weight:900;
+font-size:2.4rem;color:var(--accent);line-height:1.2;margin:6px 0;
+}
+.results h2{margin:0;font-size:1.3rem;}
+.results p{margin:6px 0;}
+.results .en{color:var(--ink-soft);font-size:.92rem;}
+.results .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;}
+
+.finish-area{text-align:center;margin-top:24px;}
+.finish-area .btn{font-size:1.08rem;padding:12px 28px;}
+
+footer{text-align:center;color:var(--ink-soft);font-size:.82rem;margin-top:34px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<span class="kicker">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#F39C2C"/><g stroke="#F39C2C" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></g></svg>
+たんぽぽラジオ for GENKI
+</span>
+<h1>#3「せんしゅう」</h1>
+<p class="subtitle">Listening Worksheet</p>
+</header>
+
+<div class="intro">
+<p class="en">Listen to the episode, then answer the questions. Tap an answer to choose it. For 3A and 3B, type your answers and press “Check.” For 4, write your sentences in your own words.</p>
+</div>
+
+<div class="progress-sticky" aria-live="polite">
+<div class="progress-meta">
+<span>Progress</span>
+<span><strong id="progressText">0 / 13</strong> answered</span>
+</div>
+<div class="bar"><div class="bar-fill" id="barFill"></div></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="sec1">
+<div class="sec-head"><span class="sec-num">1</span><h2>きいて、こたえましょう</h2></div>
+<p class="sec-en">Listen and answer. Choose the best answer.</p>
+
+<div class="q-block" data-mcq data-answer="a" data-explain="In the episode: 「せんしゅうの にちようびに、わたしは だいがくの ともだちに あいました。」 — “Last Sunday, I met a friend from university.”">
+<p class="q-label"><span class="tag">Q1</span> わかなさんは、いつ ともだちに あいましたか。</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　せんしゅうの にちようび</button>
+<button type="button" class="choice" data-value="b">b　きのう</button>
+<button type="button" class="choice" data-value="c">c　こんしゅうの どようび</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+
+<div class="q-block" data-mcq data-answer="b" data-explain="In the episode: 「そこで、おかしを かいました。」 — “I bought sweets there,” at the cake shop near her house.">
+<p class="q-label"><span class="tag">Q2</span> ケーキやさんで、なにを かいましたか。</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　ハンバーガー</button>
+<button type="button" class="choice" data-value="b">b　おかし</button>
+<button type="button" class="choice" data-value="c">c　デザート</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+
+<div class="q-block" data-mcq data-answer="b" data-explain="In the episode: 「カフェで、コーヒーを のみました。ともだちは、カフェオレを のみました。」 — “I drank coffee at the cafe. My friend drank a cafe au lait.”">
+<p class="q-label"><span class="tag">Q3</span> カフェで、わかなさんは なにを のみましたか。</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　カフェオレ</button>
+<button type="button" class="choice" data-value="b">b　コーヒー</button>
+<button type="button" class="choice" data-value="c">c　おちゃ</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="sec2">
+<div class="sec-head"><span class="sec-num">2</span><h2>あたらしい ことば</h2></div>
+<p class="sec-en">New words. Choose the best answer.</p>
+
+<div class="q-block">
+<p class="q-label"><span class="tag">A</span> Match the words with the meanings.</p>
+
+<div data-mcq data-answer="a" data-explain="ケーキやさん means “a cake shop.” Remember や means “shop” — the same pattern as アイスクリームやさん (an ice cream shop)." style="margin-top:14px;">
+<p class="q-label" style="font-weight:400;">1　ケーキやさん</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　a cake shop</button>
+<button type="button" class="choice" data-value="b">b　an ice cream shop</button>
+<button type="button" class="choice" data-value="c">c　a cafe</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+
+<div data-mcq data-answer="c" data-explain="カフェオレ means “cafe au lait” — coffee with milk. The word comes from French, but it is used a lot in Japanese too." style="margin-top:18px;">
+<p class="q-label" style="font-weight:400;">2　カフェオレ</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　black coffee</button>
+<button type="button" class="choice" data-value="b">b　tea with milk</button>
+<button type="button" class="choice" data-value="c">c　cafe au lait (coffee with milk)</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+
+<div data-mcq data-answer="b" data-explain="デザート means “dessert.” It is borrowed from English, so it is easy to remember." style="margin-top:18px;">
+<p class="q-label" style="font-weight:400;">3　デザート</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　breakfast</button>
+<button type="button" class="choice" data-value="b">b　dessert</button>
+<button type="button" class="choice" data-value="c">c　a snack for a trip</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+</div>
+
+<div class="q-block" data-mcq data-answer="b" data-explain="In the episode, Wakana drank coffee, and her friend drank a cafe au lait: ともだちは カフェオレを のみました。 — “My friend drank a cafe au lait.”">
+<p class="q-label"><span class="tag">B</span> Fill in the blank with the best word.</p>
+<p class="q-label" style="font-weight:400;">ともだちは <span class="blank" data-blank>＿＿＿＿</span> を のみました。</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　コーヒー</button>
+<button type="button" class="choice" data-value="b">b　カフェオレ</button>
+<button type="button" class="choice" data-value="c">c　アイスクリーム</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="sec3">
+<div class="sec-head"><span class="sec-num">3</span><h2>ぶんぽうの れんしゅう</h2></div>
+<p class="sec-en">Grammar practice</p>
+
+<div class="q-block">
+<p class="q-label"><span class="tag">A</span> Change the verb to the past form. Type the past form, then press “Check.”</p>
+
+<div data-fill data-answers="かきました" data-answer-label="かきました">
+<div class="fill-row">
+<span class="stem">1　かきます　→</span>
+<input type="text" autocomplete="off" placeholder="Type here" aria-label="A1 answer" />
+<button type="button" class="btn check-btn">Check</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+
+<div data-fill data-answers="とりました" data-answer-label="とりました">
+<div class="fill-row">
+<span class="stem">2　とります　→</span>
+<input type="text" autocomplete="off" placeholder="Type here" aria-label="A2 answer" />
+<button type="button" class="btn check-btn">Check</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+</div>
+
+<div class="q-block">
+<p class="q-label"><span class="tag">B</span> Fill in the blanks with what you ate and drank last week.</p>
+<p class="hint-line">Type a food or a drink, then press “Check.” This is a free answer — there is no right or wrong.</p>
+
+<div data-pastact data-kind="food">
+<p class="q-label" style="font-weight:400;">1　せんしゅう、わたしは <span class="blank">＿＿＿＿</span> を たべました。</p>
+<div class="fill-row">
+<input type="text" autocomplete="off" placeholder="Type a food" aria-label="B1 answer" />
+<button type="button" class="btn check-btn">Check</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+
+<div data-pastact data-kind="drink" style="margin-top:18px;">
+<p class="q-label" style="font-weight:400;">2　せんしゅう、わたしは <span class="blank">＿＿＿＿</span> を のみました。</p>
+<div class="fill-row">
+<input type="text" autocomplete="off" placeholder="Type a drink" aria-label="B2 answer" />
+<button type="button" class="btn check-btn">Check</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+</div>
+
+<div class="q-block" data-mcq data-answer="b" data-explain="This is about last Sunday — something that already happened — so the past form 「まちました」 (“waited”) is correct.">
+<p class="q-label"><span class="tag">C</span> Choose the best answer.</p>
+<p class="q-label" style="font-weight:400;">せんしゅうの にちようびに、わたしは ともだちを <span class="blank" data-blank>＿＿＿＿</span>。</p>
+<div class="choices">
+<button type="button" class="choice" data-value="a">a　まちます</button>
+<button type="button" class="choice" data-value="b">b　まちました</button>
+<button type="button" class="choice" data-value="c">c　まちましょう</button>
+</div>
+<div class="feedback" role="status"></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="sec4">
+<div class="sec-head"><span class="sec-num">4</span><h2>かきましょう</h2></div>
+<p class="sec-en">Write 2 or 3 sentences about what you did last week. Use the past form.</p>
+
+<p class="q-label">せんしゅう、なにを しましたか。おしえて ください。</p>
+<textarea id="writingArea" placeholder="ここに かいてください。&#10;れい：せんしゅうの にちようびに、ともだちに あいました。" aria-label="Writing"></textarea>
+<div class="write-tools">
+<button type="button" class="btn ghost" id="exampleBtn">Show example</button>
+<span class="char-count" id="charCount">0 characters</span>
+</div>
+<p class="share-note">When you finish, press “See my results” below. You can copy your free writing there (3-B and this writing) and share it in the comments!</p>
+<div class="example-box" id="exampleBox">
+<p class="ex-title">Example</p>
+<p>せんしゅうの にちようびに、ともだちに あいました。カフェで コーヒーを のみました。デザートも たべました。</p>
+<p class="ex-en">Last Sunday, I met a friend. I drank coffee at a cafe. I ate dessert, too.</p>
+</div>
+</section>
+
+<div class="finish-area">
+<button type="button" class="btn" id="finishBtn">See my results</button>
+</div>
+
+<div class="results" id="resultsBox" aria-live="polite">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin:0 auto;"><circle cx="12" cy="12" r="3.2" fill="#F39C2C"/><g stroke="#F39C2C" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></g></svg>
+<h2 id="resultTitle">Well done!</h2>
+<div class="score-big"><span id="scoreNum">0</span> / 10 <span style="font-size:1.1rem;">points</span></div>
+<p id="resultMsg"></p>
+<p class="en">3-B and 4 are free writing, so they are not scored. Great job finishing the worksheet!</p>
+<p class="en">Copy your writing and share it in the comments!</p>
+<div class="actions">
+<button type="button" class="btn ghost" id="retryBtn">Try again</button>
+<button type="button" class="btn" id="copyResultBtn">Copy my writing &amp; score</button>
+</div>
+<span class="copied-note" id="copiedResultNote" style="margin-top:10px;">Copied!</span>
+</div>
+
+<footer>たんぽぽラジオ for GENKI #3「せんしゅう」リスニングワークシート（アプリ版）</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- state ---------- */
+var TOTAL_ITEMS = 13; /* Sec1: 3 choice + Sec2: 4 choice + Sec3A: 2 fill + Sec3B: 2 free + Sec3C: 1 choice + Sec4: 1 writing */
+var TOTAL_SCORE = 10; /* scorable items */
+var answered = {}; /* key -> true */
+var scored = {}; /* key -> true if correct (scorable only) */
+var resetHandlers = [];
+var itemSeq = 0;
+
+var progressText = document.getElementById('progressText');
+var barFill = document.getElementById('barFill');
+
+function updateProgress(){
+var n = Object.keys(answered).length;
+progressText.textContent = n + ' / ' + TOTAL_ITEMS;
+barFill.style.width = Math.round(n / TOTAL_ITEMS * 100) + '%';
+}
+function markAnswered(key, isScored, isCorrect){
+answered[key] = true;
+if (isScored) { scored[key] = !!isCorrect; }
+updateProgress();
+}
+
+var ICON_OK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.4"/></svg>';
+var ICON_NG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+function showFeedback(fb, ok, headText, bodyHtml){
+fb.className = 'feedback show ' + (ok ? 'ok' : 'ng');
+fb.innerHTML = '<span class="fb-head">' + (ok ? ICON_OK : ICON_NG) + headText + '</span>' +
+(bodyHtml ? '<p>' + bodyHtml + '</p>' : '');
+}
+
+function normalizeJa(s){
+return (s || '').replace(/[\s　]/g,'').replace(/です。$/,'').replace(/です$/,'').replace(/。$/,'');
+}
+function normalizeEn(s){
+return (s || '').toLowerCase().replace(/[\s]+/g,' ').replace(/^[.\s]+|[.\s]+$/g,'');
+}
+function escapeHtml(s){
+return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ---------- multiple choice (Sections 1, 2 and 3C) ---------- */
+document.querySelectorAll('[data-mcq]').forEach(function(block){
+var key = 'mcq' + (itemSeq++);
+var answer = block.getAttribute('data-answer');
+var explain = block.getAttribute('data-explain') || '';
+var fb = block.querySelector('.feedback');
+var blank = block.querySelector('[data-blank]');
+var buttons = block.querySelectorAll('.choice');
+var locked = false;
+
+buttons.forEach(function(btn){
+btn.addEventListener('click', function(){
+if (locked) return;
+var val = btn.getAttribute('data-value');
+var correct = (val === answer);
+buttons.forEach(function(b){
+b.classList.remove('selected','correct','wrong');
+if (b.getAttribute('data-value') === answer) b.classList.add('correct');
+});
+if (!correct) btn.classList.add('wrong');
+locked = true;
+buttons.forEach(function(b){ b.disabled = true; });
+if (blank) blank.textContent = btn.textContent.replace(/^[a-c]　/,'').trim();
+var answerText = block.querySelector('[data-value="' + answer + '"]').textContent.replace(/^[a-c]　/,'').trim();
+if (correct){
+showFeedback(fb, true, 'Correct!', '<span class="quote">' + escapeHtml(explain) + '</span>');
+} else {
+showFeedback(fb, false, 'Not quite. The answer is “' + escapeHtml(answerText) + '.”',
+'<span class="quote">' + escapeHtml(explain) + '</span>');
+}
+markAnswered(key, true, correct);
+});
+});
+resetHandlers.push(function(){
+locked = false;
+buttons.forEach(function(b){ b.disabled = false; b.classList.remove('selected','correct','wrong'); });
+fb.className = 'feedback'; fb.innerHTML = '';
+if (blank) blank.textContent = '＿＿＿＿';
+});
+});
+
+/* ---------- fill-in text (3A) — Check button only; Enter does not submit ---------- */
+document.querySelectorAll('[data-fill]').forEach(function(block){
+var key = 'fill' + (itemSeq++);
+var answers = block.getAttribute('data-answers').split('|').map(normalizeJa);
+var label = block.getAttribute('data-answer-label');
+var input = block.querySelector('input');
+var btn = block.querySelector('.check-btn');
+var fb = block.querySelector('.feedback');
+var done = false;
+
+function check(){
+var v = normalizeJa(input.value);
+if (!v){
+showFeedback(fb, false, 'Type your answer first.', '');
+return;
+}
+var correct = answers.indexOf(v) !== -1;
+input.classList.remove('correct','wrong');
+input.classList.add(correct ? 'correct' : 'wrong');
+if (correct){
+done = true;
+input.disabled = true; btn.disabled = true;
+showFeedback(fb, true, 'Correct!', 'Answer: <span class="quote">' + escapeHtml(label) + '</span>');
+markAnswered(key, true, true);
+} else {
+showFeedback(fb, false, 'Not quite.', 'Hint: the answer is <span class="quote">' + escapeHtml(label) + '</span>. Type it and press Check again.');
+if (!done) markAnswered(key, true, false);
+}
+}
+btn.addEventListener('click', check);
+/* No Enter-key handler on purpose: only the Check button checks the answer. */
+resetHandlers.push(function(){
+done = false;
+input.disabled = false; btn.disabled = false;
+input.value = ''; input.classList.remove('correct','wrong');
+fb.className = 'feedback'; fb.innerHTML = '';
+});
+});
+
+/* ---------- last week activities, typed free answer (3B) ---------- */
+var ACT_OPTIONS = {
+food: [
+{ jp:'パン', en:'bread' },
+{ jp:'ごはん', en:'rice' },
+{ jp:'おかし', en:'sweets' },
+{ jp:'デザート', en:'dessert' },
+{ jp:'アイスクリーム', en:'ice cream' },
+{ jp:'カレー', en:'curry' }
+],
+drink: [
+{ jp:'コーヒー', en:'coffee' },
+{ jp:'カフェオレ', en:'a cafe au lait' },
+{ jp:'おちゃ', en:'tea' },
+{ jp:'ジュース', en:'juice' },
+{ jp:'みず', en:'water' }
+]
+};
+var ACT_VERB = { food:'たべました', drink:'のみました' };
+function actOptionsHtml(kind){
+var list = ACT_OPTIONS[kind] || [];
+var html = '<span style="display:block;margin-top:6px;">Words you can use:</span><ul class="options-list">';
+list.forEach(function(o){
+html += '<li><span class="ojp">' + o.jp + '</span><span class="oen">' + o.en + '</span></li>';
+});
+html += '</ul>';
+return html;
+}
+document.querySelectorAll('[data-pastact]').forEach(function(block){
+var key = 'pastact' + (itemSeq++);
+var kind = block.getAttribute('data-kind');
+var input = block.querySelector('input');
+var btn = block.querySelector('.check-btn');
+var fb = block.querySelector('.feedback');
+
+btn.addEventListener('click', function(){
+var typed = input.value.trim();
+var v = typed.replace(/[\s　]/g,'').replace(/。$/,'');
+if (!v){
+fb.className = 'feedback show ng';
+fb.innerHTML = '<span class="fb-head">' + ICON_NG + 'Type your answer first.</span>' + actOptionsHtml(kind);
+return;
+}
+var body = 'Your sentence: <strong>せんしゅう、わたしは ' + escapeHtml(v) + 'を ' + ACT_VERB[kind] + '。</strong>' +
+'<br><span style="color:var(--ink-soft);font-size:.9rem;">Free answer: answers vary. Here are some words you can use:</span>' +
+actOptionsHtml(kind);
+fb.className = 'feedback show ok';
+fb.innerHTML = '<span class="fb-head">' + ICON_OK + 'Thank you!</span><p>' + body + '</p>';
+markAnswered(key, false, false);
+});
+resetHandlers.push(function(){
+input.value = '';
+fb.className = 'feedback'; fb.innerHTML = '';
+});
+});
+
+/* ---------- writing (4) ---------- */
+var writingArea = document.getElementById('writingArea');
+var charCount = document.getElementById('charCount');
+var writingKey = 'writing';
+writingArea.addEventListener('input', function(){
+var len = writingArea.value.replace(/\s/g,'').length;
+charCount.textContent = len + ' characters';
+if (len >= 10){ answered[writingKey] = true; } else { delete answered[writingKey]; }
+updateProgress();
+});
+
+var exampleBox = document.getElementById('exampleBox');
+var exampleBtn = document.getElementById('exampleBtn');
+exampleBtn.addEventListener('click', function(){
+var show = exampleBox.classList.toggle('show');
+exampleBtn.textContent = show ? 'Hide example' : 'Show example';
+});
+
+function copyText(text, noteEl){
+function done(){
+noteEl.classList.add('show');
+setTimeout(function(){ noteEl.classList.remove('show'); }, 2200);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+} else { fallback(); }
+function fallback(){
+var ta = document.createElement('textarea');
+ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); } catch(e){}
+document.body.removeChild(ta); done();
+}
+}
+
+/* ---------- results ---------- */
+var resultsBox = document.getElementById('resultsBox');
+document.getElementById('finishBtn').addEventListener('click', function(){
+var score = Object.keys(scored).filter(function(k){ return scored[k]; }).length;
+document.getElementById('scoreNum').textContent = score;
+var msg;
+if (score === TOTAL_SCORE){ msg = 'Perfect! You got everything right.'; }
+else if (score >= 7){ msg = 'Great job! You are almost there.'; }
+else if (score >= 4){ msg = 'Good effort. Listen to the episode again and check the ones you missed.'; }
+else { msg = 'Listen to the episode once more, then try again.'; }
+document.getElementById('resultTitle').textContent = 'Well done!';
+document.getElementById('resultMsg').textContent = msg;
+resultsBox.classList.add('show');
+resultsBox.scrollIntoView({ behavior:'smooth', block:'center' });
+});
+
+document.getElementById('copyResultBtn').addEventListener('click', function(){
+var score = Object.keys(scored).filter(function(k){ return scored[k]; }).length;
+var bLines = [];
+document.querySelectorAll('[data-pastact]').forEach(function(block){
+var kind = block.getAttribute('data-kind');
+var input = block.querySelector('input');
+var v = (input.value || '').trim().replace(/[\s　]/g,'').replace(/。$/,'');
+if (v){
+bLines.push('せんしゅう、わたしは ' + v + 'を ' + ACT_VERB[kind] + '。');
+} else {
+bLines.push('(not written yet)');
+}
+});
+var lines = [
+'たんぽぽラジオ for GENKI #3「せんしゅう」ワークシート',
+'Score: ' + score + ' / ' + TOTAL_SCORE + ' points',
+'',
+'かきましょう (Writing):',
+'【3-B】',
+bLines.join('\n'),
+'',
+'【4】',
+writingArea.value || '(not written yet)'
+].join('\n');
+copyText(lines, document.getElementById('copiedResultNote'));
+});
+
+document.getElementById('retryBtn').addEventListener('click', function(){
+answered = {}; scored = {};
+resetHandlers.forEach(function(fn){ fn(); });
+writingArea.value = '';
+charCount.textContent = '0 characters';
+exampleBox.classList.remove('show');
+exampleBtn.textContent = 'Show example';
+resultsBox.classList.remove('show');
+updateProgress();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+updateProgress();
+})();
+
+</script>
+</body>
+</html>
